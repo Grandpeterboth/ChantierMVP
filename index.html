@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chantier-Focus — Le coach de réno sans bullshit</title>
   <meta name="description" content="L'application de gestion de chantier de rénovation compatible TDA/TDAH, avec coaching direct et séquencement intelligent des tâches.">
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -359,5 +363,18 @@
 
   <!-- SCRIPT -->
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('ServiceWorker enregistré avec succès:', registration.scope);
+          })
+          .catch(err => {
+            console.log('Échec de l\'enregistrement du ServiceWorker:', err);
+          });
+      });
+    }
+  </script>
 </body>
 </html>
